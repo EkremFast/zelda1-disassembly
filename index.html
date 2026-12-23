@@ -1,0 +1,126 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="description" content="The Legend of Zelda NES disassembly project">
+    <title>The Legend of Zelda - NES Disassembly</title>
+    <style>
+      :root {
+        color-scheme: dark;
+        --background: #101820;
+        --surface: #182631;
+        --text: #f4f7f8;
+        --muted: #b8c5cc;
+        --accent: #f2c94c;
+        --border: #304653;
+      }
+
+      * {
+        box-sizing: border-box;
+      }
+
+      body {
+        margin: 0;
+        min-height: 100vh;
+        background: var(--background);
+        color: var(--text);
+        font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+        line-height: 1.6;
+      }
+
+      main {
+        width: min(900px, calc(100% - 2rem));
+        margin: 0 auto;
+        padding: 4rem 0;
+      }
+
+      h1,
+      h2 {
+        line-height: 1.2;
+      }
+
+      h1 {
+        margin: 0 0 1rem;
+        color: var(--accent);
+        font-size: clamp(2rem, 8vw, 4.5rem);
+      }
+
+      h2 {
+        margin-top: 2.5rem;
+      }
+
+      p {
+        color: var(--muted);
+      }
+
+      .tagline {
+        max-width: 680px;
+        font-size: 1.2rem;
+      }
+
+      .actions {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 0.75rem;
+        margin: 2rem 0;
+      }
+
+      a {
+        color: var(--text);
+      }
+
+      .actions a {
+        border: 1px solid var(--border);
+        border-radius: 0.5rem;
+        padding: 0.75rem 1rem;
+        background: var(--surface);
+        text-decoration: none;
+        font-weight: 700;
+      }
+
+      .actions a.primary {
+        border-color: var(--accent);
+        background: var(--accent);
+        color: #101820;
+      }
+
+      code,
+      pre {
+        border-radius: 0.35rem;
+        background: #0b1116;
+        color: #dbe8ed;
+        font-family: ui-monospace, SFMono-Regular, Consolas, monospace;
+      }
+
+      code {
+        padding: 0.15em 0.35em;
+      }
+
+      pre {
+        overflow-x: auto;
+        padding: 1rem;
+      }
+    </style>
+  </head>
+  <body>
+    <main>
+      <h1>The Legend of Zelda</h1>
+      <p class="tagline">A documented NES disassembly project for <em>The Legend of Zelda</em>.</p>
+
+      <nav class="actions" aria-label="Project links">
+        <a class="primary" href="https://github.com/EkremFast/zelda1-disassembly">View source</a>
+        <a href="https://github.com/EkremFast/zelda1-disassembly/blob/master/README.md">Read documentation</a>
+        <a href="https://github.com/EkremFast/zelda1-disassembly/issues">Report an issue</a>
+      </nav>
+
+      <h2>Building a ROM</h2>
+      <p>The source files are assembled with ca65. Create an <code>ext</code> folder beside <code>src</code>, place ca65 and ld65 inside it, and run:</p>
+      <pre><code>build.ps1</code></pre>
+      <p>The output is written to a <code>bin</code> folder. The build script checks the result against <code>Original.nes</code> in the <code>ext</code> folder. Use <code>--NoVerify</code> to skip verification.</p>
+
+      <h2>Required ROM</h2>
+      <p>The verification ROM must be the <code>(U) (PRG0) [!]</code> version of <em>The Legend of Zelda</em> for NES.</p>
+    </main>
+  </body>
+</html>
